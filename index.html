@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e293b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="MoGrOv SolidCAD" />
+  <title>MoGrOv SolidCAD – Always-Solid 3D Modeler</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <script>
+    (function () {
+      try {
+        var m = localStorage.getItem('solidcad_theme_v1') || 'light';
+        var dark = m === 'dark' || (m === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    })();
+  </script>
+  <script type="module" crossorigin src="./assets/index-DP_e73pq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DVRSb8X4.css">
+</head>
+<body>
+  <nav id="menubar">
+    <div class="menubar-left">
+      <div class="brand"><a href="https://www.mogrov.pro/" target="_blank" rel="noopener noreferrer" class="brand-mogrov-link" title="MoGrOv — https://www.mogrov.pro/"><strong class="brand-mogrov">MoGrOv</strong></a> SolidCAD <span class="brand-ver">v0.4.63</span></div>
+      <div id="menubar-menus"></div>
+      <a id="menubar-plugins-store-link" class="menu-trigger menu-link-trigger" href="https://www.mogrov.pro/solidcad/solidcad-plugins" target="_blank" rel="noopener noreferrer" title="Get Plugins — https://www.mogrov.pro/solidcad/solidcad-plugins">Get Plugins</a>
+      <a id="menubar-help-link" class="menu-trigger menu-link-trigger" href="https://www.mogrov.pro/solidcad" target="_blank" rel="noopener noreferrer" title="MoGrOv SolidCAD Help — https://www.mogrov.pro/solidcad">Help</a>
+    </div>
+    <div class="menubar-right">
+      <span id="menubar-project-name" class="project-badge">Untitled</span>
+      <button id="menubar-material-pill" class="pill-btn mat-pill" title="Materials / Paint Bucket (B)">Materials</button>
+      <button id="menubar-layer-pill" class="pill-btn layer-pill active" title="Toggle Layers panel">Layer: Untagged</button>
+      <button id="menubar-unit-pill" class="pill-btn" title="Click to change model units &amp; precision">mm (1d)</button>
+      <button id="menubar-license-pill" class="pill-btn lic-pill" title="MoGrOv SolidCAD License / Donate">🔑 License</button>
+      <button id="menubar-theme-pill" class="pill-btn theme-pill" type="button" title="Switch to Dark Mode" aria-label="Toggle Dark Mode">🌙</button>
+      <button id="menubar-lang-pill" class="pill-btn" title="Click to switch interface language">EN</button>
+    </div>
+  </nav>
+
+  <div id="workspace">
+    <aside id="left-toolbar" aria-label="Tools">
+      <div class="left-tool-grid" id="tool-buttons">
+        <!-- Main 13 tool icon buttons rendered by Toolbar.js -->
+      </div>
+
+      <div class="left-sep"></div>
+
+      <div class="left-tool-grid bool-grid">
+        <button id="btn-bool-outershell" class="vtool-btn bool-btn" data-tip-name="toolbar.outerShell" data-tip-desc="menu.outerShell" disabled>
+          <svg viewBox="0 0 24 24"><path d="M4 4h10v6h6v10H10v-6H4V4z" stroke-width="2.1"/><rect x="8.5" y="8.5" width="7" height="7" stroke-dasharray="1.8 1.8" opacity="0.45"/></svg>
+        </button>
+        <button id="btn-bool-union" class="vtool-btn bool-btn" data-tip-name="toolbar.union" data-tip-desc="menu.union" disabled>
+          <svg viewBox="0 0 24 24"><path d="M4 4h10v6h6v10H10v-6H4V4z"/></svg>
+        </button>
+        <button id="btn-bool-subtract" class="vtool-btn bool-btn" data-tip-name="toolbar.subtract" data-tip-desc="menu.subtract" disabled>
+          <svg viewBox="0 0 24 24"><path d="M4 4h10v6h-4v4H4V4z"/><rect x="10" y="10" width="10" height="10" stroke-dasharray="2.5 2"/></svg>
+        </button>
+        <button id="btn-bool-trim" class="vtool-btn bool-btn" data-tip-name="toolbar.trim" data-tip-desc="menu.trim" disabled>
+          <svg viewBox="0 0 24 24"><path d="M4 4h10v6h-4v4H4V4z"/><rect x="10" y="10" width="10" height="10"/></svg>
+        </button>
+        <button id="btn-bool-split" class="vtool-btn bool-btn" data-tip-name="toolbar.split" data-tip-desc="menu.split" disabled>
+          <svg viewBox="0 0 24 24"><path d="M4 4h10v6h-4v4H4V4z"/><path d="M14 10h6v10H10v-6h4v-4z"/><rect x="10" y="10" width="4" height="4" fill="currentColor" opacity="0.55"/></svg>
+        </button>
+        <button id="btn-bool-intersect" class="vtool-btn bool-btn" data-tip-name="toolbar.intersect" data-tip-desc="menu.intersect" disabled>
+          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="10" height="10" stroke-dasharray="2.5 2"/><rect x="10" y="10" width="10" height="10" stroke-dasharray="2.5 2"/><rect x="10" y="10" width="4" height="4" fill="currentColor"/></svg>
+        </button>
+      </div>
+
+      <div class="left-sep hidden" id="plugin-tools-sep"></div>
+
+      <div class="left-tool-grid plugin-grid hidden" id="plugin-tool-buttons">
+        <!-- Dynamic plugin icon buttons rendered by Toolbar.js -->
+      </div>
+
+      <div class="left-sep"></div>
+
+      <div class="left-tool-grid util-grid">
+        <button id="btn-toggle-grid" class="vtool-btn" data-tip-name="menu.toggleGrid" data-tip-kbd="G">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+        </button>
+        <button id="btn-reset-view" class="vtool-btn" data-tip-name="menu.viewIso">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>
+        </button>
+        <button id="btn-zoom-extents" class="vtool-btn" data-tip-name="menu.zoomExtents" data-tip-kbd="Home">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main id="viewport-container">
+      <div id="edit-context-bar" class="hidden">
+        <span id="edit-context-text"></span>
+        <button id="btn-toggle-hide-rest" class="exit-edit-btn hide-rest-btn" title="Ctrl+H">Show Rest (Ctrl+H)</button>
+        <button id="btn-exit-edit" class="exit-edit-btn" data-i18n="toolbar.exitEdit">Exit (Esc)</button>
+      </div>
+      <div id="recovery-banner" class="recovery-banner hidden" role="status">
+        <span id="recovery-banner-text" class="recovery-banner-text"></span>
+        <div class="recovery-banner-actions">
+          <button id="btn-recovery-restore" type="button" class="text-btn accent">Restore</button>
+          <button id="btn-recovery-backups" type="button" class="text-btn">Backups...</button>
+          <button id="btn-recovery-dismiss" type="button" class="text-btn">Dismiss</button>
+        </div>
+      </div>
+      <div id="tool-help-banner"></div>
+      <div id="right-tray-resizer" class="right-tray-resizer" role="separator" aria-orientation="vertical" aria-label="Resize or slide Side Tray" title="Drag left/right to resize or push right to hide · Double-click to reset width">
+        <button id="btn-right-tray-tab" type="button" class="right-tray-tab" title="Drag to slide or resize · Click to hide/show" aria-label="Toggle or Drag Side Tray" aria-expanded="true">
+          <span class="right-tray-grip" aria-hidden="true"></span>
+          <svg viewBox="0 0 12 24" aria-hidden="true"><path d="M4 6.5L8.5 12L4 17.5"/></svg>
+        </button>
+      </div>
+    </main>
+
+    <aside id="layers-panel" class="right-tray">
+      <section id="tray-sec-entity" class="tray-section tray-section-entity">
+        <div id="tray-toggle-entity" class="panel-header tray-header">
+          <div class="tray-header-left">
+            <span class="tray-caret">▾</span>
+            <span class="panel-title" data-i18n="entity.title">Entity Info</span>
+          </div>
+          <span id="entity-type-badge" class="entity-type-badge"></span>
+        </div>
+        <div id="entity-info-body" class="tray-section-body entity-info-body"></div>
+      </section>
+
+      <section id="tray-sec-layers" class="tray-section tray-section-layers">
+        <div id="tray-toggle-layers" class="panel-header tray-header">
+          <div class="tray-header-left">
+            <span class="tray-caret">▾</span>
+            <span class="panel-title" data-i18n="layers.title">Layers</span>
+          </div>
+          <div class="panel-header-actions">
+            <button id="btn-layer-add-root" class="panel-icon-btn" data-i18n-title="layers.addLayerTooltip">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </button>
+            <button id="btn-layers-close" class="panel-icon-btn" data-i18n-title="layers.closePanelTooltip">
+              <svg viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="tray-section-body">
+          <div id="layers-active-bar" class="layers-active-bar"></div>
+          <div id="layers-selection-bar" class="layers-selection-bar hidden"></div>
+          <div id="layers-tree" class="layers-tree" role="tree"></div>
+          <div id="layers-root-dropzone" class="layers-root-dropzone hidden" data-i18n="layers.dropToRoot">Drop here to move to top level</div>
+        </div>
+      </section>
+
+      <section id="tray-sec-outliner" class="tray-section tray-section-outliner">
+        <div id="tray-toggle-outliner" class="panel-header tray-header">
+          <div class="tray-header-left">
+            <span class="tray-caret">▾</span>
+            <span class="panel-title" data-i18n="outliner.title">Outliner</span>
+          </div>
+          <span id="outliner-count-badge" class="entity-type-badge"></span>
+        </div>
+        <div id="outliner-panel-body" class="tray-section-body outliner-body"></div>
+      </section>
+
+      <section id="tray-sec-materials" class="tray-section tray-section-materials">
+        <div id="tray-toggle-materials" class="panel-header tray-header">
+          <div class="tray-header-left">
+            <span class="tray-caret">▾</span>
+            <span class="panel-title" data-i18n="materials.title">Materials</span>
+          </div>
+          <div class="panel-header-actions">
+            <button id="btn-material-bucket" class="panel-icon-btn" data-i18n-title="toolbar.paint">
+              <svg viewBox="0 0 24 24"><path d="M19 13.5c0 1.8-1.4 3.2-3 3.2s-3-1.4-3-3.2c0-1.9 3-5 3-5s3 3.1 3 5z"/><path d="M3 11.2l7-7a1.5 1.5 0 0 1 2.1 0l5.4 5.4a1.5 1.5 0 0 1 0 2.1l-6.1 6.1a2 2 0 0 1-2.8 0L3 12.6a1 1 0 0 1 0-1.4z"/></svg>
+            </button>
+            <button id="btn-material-add" class="panel-icon-btn" data-i18n-title="materials.addCustomTooltip">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="tray-section-body materials-body">
+          <div class="mat-active-row">
+            <span id="mat-active-swatch" class="mat-active-swatch"></span>
+            <span id="mat-active-name" class="mat-active-name">Oak Natural</span>
+            <button id="mat-eyedropper-btn" class="panel-icon-btn mat-tool-btn" title="Sample Material (Alt)">
+              <svg viewBox="0 0 24 24"><path d="M3 21l3.6-.8 9.9-9.9-2.8-2.8-9.9 9.9L3 21z"/><path d="M14.2 5.4l4.4 4.4"/><path d="M16 4l4-1.2 1.2 4-2.6 2.6-5.2-5.2L16 4z"/></svg>
+            </button>
+            <button id="mat-default-btn" class="panel-icon-btn mat-tool-btn" title="Default Material">
+              <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 20L20 4"/></svg>
+            </button>
+            <button id="mat-edit-toggle-btn" class="panel-icon-btn mat-tool-btn" title="Edit Material">
+              <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </button>
+          </div>
+
+          <div class="mat-mode-row">
+            <button id="mat-mode-solid" class="mat-mode-btn active" type="button">Whole Solid</button>
+            <button id="mat-mode-face" class="mat-mode-btn" type="button">Single Face</button>
+          </div>
+
+          <div class="mat-cat-row">
+            <select id="mat-category-select" class="mat-category-select"></select>
+          </div>
+
+          <div id="mat-editor-box" class="mat-editor-box hidden"></div>
+
+          <div id="mat-swatch-grid" class="mat-swatch-grid"></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <div id="scenes-bar" class="scenes-bar" role="toolbar" aria-label="Scenes">
+    <span id="scenes-bar-label" class="scenes-bar-label">Scenes</span>
+    <div id="scenes-list" class="scenes-list"></div>
+    <button id="btn-scene-add" class="scene-add-btn" type="button" title="Add Scene">+</button>
+  </div>
+
+  <div id="doc-tabs-bar" role="tablist">
+    <div id="doc-tabs-list"></div>
+    <button id="btn-doc-tab-add" class="doc-tab-add" data-i18n-title="tabs.newTabTooltip" aria-label="New Tab">+</button>
+  </div>
+
+  <footer id="statusbar">
+    <div class="status-left">
+      <span id="status-solid" class="badge-solid">Initializing WASM kernel...</span>
+      <span id="status-snap"></span>
+      <span id="status-info"></span>
+      <button id="status-autosave" class="status-autosave-btn" type="button" title="Backups &amp; Auto-Save">Auto-Save</button>
+    </div>
+    <div class="status-right">
+      <span id="vcb-label">Dimensions:</span>
+      <div id="vcb-box">–</div>
+    </div>
+  </footer>
+
+  <!-- Floating CAD Hover Tooltip for Left Vertical Tool Dock -->
+  <div id="tool-tooltip" class="tool-tooltip hidden" role="tooltip"></div>
+
+  <!-- Hidden file pickers for MenuBar / ContextMenu -->
+  <input id="file-import-component" type="file" accept=".scmp,.solidcomp.json,.json" style="display:none" />
+  <input id="file-import-3d" type="file" accept=".stl,.obj" style="display:none" />
+  <input id="file-import-2d" type="file" accept=".dxf,.svg" style="display:none" />
+  <input id="file-open-project" type="file" accept=".solidcad.json,.json" style="display:none" />
+  <input id="file-install-plugin" type="file" accept=".scplg,.js,.mjs" style="display:none" />
+  <input id="file-material-texture" type="file" accept="image/png,image/jpeg,image/webp" style="display:none" />
+
+  <!-- Right-Click Context Menu -->
+  <div id="context-menu" class="context-menu hidden" role="menu"></div>
+
+  <!-- App Modal Dialog (Create Component / Rename / Confirm) -->
+  <div id="app-modal-backdrop" class="modal-backdrop hidden">
+    <div id="app-modal" class="modal-card" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- Plugin Manager Modal -->
+  <div id="plugins-modal-backdrop" class="modal-backdrop hidden">
+    <div id="plugins-modal" class="modal-card modal-card-wide" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- Plugin Encrypt / Pack (.scplg) Modal -->
+  <div id="plugin-encrypt-modal-backdrop" class="modal-backdrop hidden">
+    <div id="plugin-encrypt-modal" class="modal-card modal-card-wide" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- Backups & Auto-Save Modal -->
+  <div id="backup-modal-backdrop" class="modal-backdrop hidden">
+    <div id="backup-modal" class="modal-card modal-card-wide" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- Settings Modal (Units & Language) -->
+  <div id="settings-modal-backdrop" class="modal-backdrop hidden">
+    <div id="settings-modal" class="modal-card" role="dialog" aria-modal="true"></div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="topFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="leftFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="rightFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="104" fill="url(#bgGrad)" stroke="#334155" stroke-width="12"/>
+  <!-- 3D SolidCAD Isometric Cube -->
+  <polygon points="256,88 412,172 256,256 100,172" fill="url(#topFace)" stroke="#e2e8f0" stroke-width="10" stroke-linejoin="round"/>
+  <polygon points="100,172 256,256 256,424 100,340" fill="url(#leftFace)" stroke="#e2e8f0" stroke-width="10" stroke-linejoin="round"/>
+  <polygon points="412,172 412,340 256,424 256,256" fill="url(#rightFace)" stroke="#e2e8f0" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Subtle CAD axis accents at center vertex -->
+  <line x1="256" y1="256" x2="256" y2="148" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+  <circle cx="256" cy="256" r="14" fill="#ffffff"/>
+</svg>

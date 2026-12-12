@@ -1,0 +1,1 @@
+var e=new URL(`mogrov-solidmorph-CgGtXfqn.scplg`,import.meta.url).href;export{e as default};
