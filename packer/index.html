@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoGrOv SolidCAD — Plugin Security Auditor &amp; .scplg Packer</title>
+  <script type="module" crossorigin src="./assets/index-BrvY-wei.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DOwa0uhL.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="brand">
+        <span class="red">MoGrOv</span> SolidCAD
+        <span class="sub">Plugin Auditor &amp; .scplg Packer v1.5</span>
+      </div>
+      <div class="mode-bar">
+        <span id="wasmPill" class="wasm-pill" title="Browser bundler status">⚙ Ready</span>
+        <label class="chk-inline" title="Minify bundled JavaScript code (esbuild minify)">
+          <input id="chkMinify" type="checkbox" checked /> Minify
+        </label>
+        <span id="devModeControls" class="dev-controls hidden">
+          <span class="dev-badge">TEST MODE</span>
+        </span>
+      </div>
+    </header>
+
+    <section class="card">
+      <div id="dropzone" class="dropzone">
+        <div class="drop-icon" aria-hidden="true">📦</div>
+        <h2>Drag &amp; drop a plugin .zip archive or select a file</h2>
+        <p>Automated ZIP structure validation, SVG sanitization, JavaScript AST security audit, and bundling into an encrypted <b>.scplg</b> package for MoGrOv SolidCAD.</p>
+        <input id="zipInput" type="file" accept=".zip,application/zip" class="hidden" />
+        <div class="drop-actions">
+          <button type="button" id="btnPickZip" class="primary">📂 Select Plugin .zip</button>
+        </div>
+        <div id="testDemoRow" class="demo-row hidden">
+          <button type="button" id="btnDemoMulti">✓ Test Multi-File ZIP</button>
+          <button type="button" id="btnDemoGood">✓ Test Clean Single-File ZIP</button>
+          <button type="button" id="btnDemoBad">⚠ Test Malicious ZIP</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultsCard" class="card hidden">
+      <div id="verdictBox" class="verdict"></div>
+      <div id="summaryGrid" class="summary-grid"></div>
+      <div id="metaBar" class="meta-bar"></div>
+      <div class="report-bar">
+        <h3 style="font-size:14px;color:#f8fafc;">Security Audit Report</h3>
+        <div class="report-actions">
+          <button type="button" id="btnCopyErrors" class="hidden" title="Copy only critical errors (blockers)">Copy Critical Only</button>
+          <button type="button" id="btnCopyReport" disabled title="Copy all errors and warnings to clipboard">📋 Copy Errors &amp; Warnings</button>
+          <button type="button" id="btnDownloadScplg" class="success" disabled>🔒 .scplg Download Locked</button>
+        </div>
+      </div>
+      <div id="findingsList" class="finding-list"></div>
+    </section>
+
+    <footer class="footer-bar">
+      <span>🔒 Auditing and encryption run 100% locally in your browser — files are never uploaded to any server.</span>
+      <a href="https://solidcad.mogrov.pro/" target="_blank" rel="noopener noreferrer">MoGrOv SolidCAD ↗</a>
+    </footer>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,1 @@
+var e=new URL(`mogrov-threads-bolts-Bo23RUoW.scplg`,import.meta.url).href;export{e as default};
