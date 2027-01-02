@@ -1,0 +1,1 @@
+var e=new URL(`mogrov-solidbevel-D1jFQl0x.scplg`,import.meta.url).href;export{e as default};

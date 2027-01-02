@@ -1,0 +1,1 @@
+var e=new URL(`mogrov-easygear-ByAw4YKb.scplg`,import.meta.url).href;export{e as default};
